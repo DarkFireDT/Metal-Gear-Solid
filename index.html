@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Iron Undertow</title>
+<meta name="claude:search" content="A 3D stealth action game in the style of early-2000s overhead infiltration games. The player sneaks through a cargo ship in a storm, avoids or subdues guards, photographs a war machine in the hold and escapes. Dark, rainy, realistic look. Played with keyboard and mouse or a controller.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body data-phase="infil">
+<canvas id="view" tabindex="0" aria-label="Game view"></canvas><div id="vig"></div><div id="flash"></div><div id="fade"></div>
+<div id="hud" hidden>
+  <div id="left"><div class="bar" role="img" aria-label="Life"><i id="life"></i></div><div class="row"><b id="lit"></b><span id="stance"></span></div></div>
+  <div id="right"><canvas id="radar" width="380" height="380"></canvas><span id="radarMsg"></span><div id="phase"><b id="phaseName"></b><span id="phaseT"></span></div></div>
+  <div id="objective"></div>
+  <div id="kit"><div><b id="itemName"></b> <span id="itemN"></span></div><small>Rations <b id="rations"></b> &nbsp; Dog tags <b id="tags"></b> &nbsp; Photos <b id="photos"></b></small></div>
+  <div id="cross"></div><div id="finder" hidden><span id="finderMsg"></span></div>
+  <div id="prompt" hidden><kbd id="promptKey">E</kbd><span id="promptText"></span></div><div id="toast" role="status"></div>
+  <div id="radio" hidden><b id="who"></b><p id="line"></p></div>
+</div>
+<section class="screen" id="load"><h1>Iron Undertow</h1><p id="loadMsg">Loading the ship…</p><div class="bar wide"><i id="loadBar"></i></div></section>
+<section class="screen" id="title" hidden><h1>Iron Undertow</h1><p>Board the <em>Corvina Star</em> in a storm. Photograph what is in her hold. Leave nobody the wiser.</p>
+  <div class="menu"><button id="bCont" hidden>Continue from checkpoint</button><button id="bNew">New mission</button><button id="bHow">Controls</button></div>
+  <div class="opts"><label>Difficulty <select id="diff"><option value="0">Easy</option><option value="1" selected>Normal</option><option value="2">Hard</option></select></label><label>Graphics <select id="gfx"><option value="0">Low</option><option value="1">Medium</option><option value="2" selected>High</option></select></label><label>Volume <input id="vol" type="range" min="0" max="1" step=".05" value=".8"></label></div></section>
+<section class="screen" id="how" hidden><h2>Controls</h2><div class="scroll"><table><thead><tr><th>Action<th>Keyboard and mouse<th>Controller</thead><tbody id="keys"></tbody></table></div>
+  <p>Hold up a guard by aiming at them from behind, then press E to shake them down for dog tags. Shoot the red-lit radio on a guard's hip and they can't call for help.</p><p><small>Props and textures: Poly Haven (CC0). Animations: Quaternius (CC0). Soldier model: Mixamo, from the three.js examples. Built with three.js.</small></p><div class="menu"><button id="bBack">Back</button></div></section>
+<section class="screen" id="pause" hidden><h2>Paused</h2><p id="pauseObj"></p><div class="menu"><button id="bRes">Resume</button><button id="bHow2">Controls</button><button id="bRetry">Restart from checkpoint</button><button id="bQuit">Quit to title</button></div></section>
+<section class="screen" id="dead" hidden><h2>Mission failed</h2><p id="deadMsg"></p><div class="menu"><button id="bAgain">Try again from checkpoint</button><button id="bQuit2">Quit to title</button></div></section>
+<section class="screen" id="end" hidden><h2 id="rank"></h2><p id="rankMsg"></p><div id="shots"></div><dl id="score"></dl><div class="menu"><button id="bEnd">Back to title</button></div></section>
+<script type="module" src="js/game.js"></script>
+</body></html>
