@@ -12,6 +12,15 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000 in a browser with WebGL 2. It loads three.js and its fonts from public CDNs, so it needs an internet connection.
 
+## Corner moves
+
+Press against a wall and slide to its edge, then:
+
+- **Pop out and aim:** hold right mouse (left trigger). Release to snap back into cover.
+- **Quick shot:** left mouse (right trigger).
+- **Knock:** E (A / Cross) lures a guard to the edge.
+- **Grab and pin:** E (A / Cross) when an unaware guard is within reach. Then left mouse to question him, or E to knock him out. He breaks free after about 13 seconds.
+
 ## Files
 
 | Path | What it holds |

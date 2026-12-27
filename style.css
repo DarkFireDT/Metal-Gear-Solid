@@ -8,7 +8,7 @@ body{margin:0;background:#05090b;color:var(--ink);font:16px/1.5 Barlow,system-ui
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000c}#hud>*{position:absolute}
 h1,h2,#hud b,#phase,button,th,dt{font-family:"Barlow Condensed",Barlow,sans-serif}
 .bar{height:12px;width:230px;background:#0009;border:1px solid #ffffff55}.bar i{display:block;height:100%;width:0;background:var(--sig);transition:width .2s}.bar i.low{background:var(--hot)}.bar.wide{width:min(420px,80vw)}
-#toast{z-index:2}#left{left:22px;top:20px}.row{display:flex;gap:14px;margin-top:6px;font-size:15px}#lit{color:var(--sig)}#lit.hi{color:var(--warn)}
+#toast{z-index:2}#prompt{white-space:nowrap}#prompt2{margin-left:12px}#left{left:22px;top:20px}.row{display:flex;gap:14px;margin-top:6px;font-size:15px}#lit{color:var(--sig)}#lit.hi{color:var(--warn)}
 #right{right:20px;top:18px;width:190px;text-align:right}#radar{width:190px;height:190px;border:1px solid #6fe3b866;opacity:.9}#radarMsg{position:absolute;inset:80px 0 auto;text-align:center;font-weight:600;font-size:15px}
 #phase{font-size:26px;font-weight:700;line-height:1.1;margin-top:4px;display:flex;justify-content:space-between;padding:2px 8px}#phase.alert{background:var(--hot);color:#fff}#phase.evasion{background:var(--warn);color:#201400;text-shadow:none}#phase.caution{background:#e9e36b;color:#201d00;text-shadow:none}#phaseT{font-variant-numeric:tabular-nums}
 #objective{left:22px;top:74px;max-width:300px;color:var(--dim);font-size:15px}
